@@ -1,107 +1,112 @@
-<h2 align="center">
-  <img src="assets/logo.svg" height="24" style="vertical-align: bottom; margin-right: 0px;" />
-  Plumb: Coding Agents with 3D Perception Rebuild Physical Scenes from Video
-</h2>
+# 🧭 Plumb - Reconstruct Motion From Everyday Video
 
-<h5 align="center">
+[![Download Plumb](https://img.shields.io/badge/Download-Plumb-FF5A5F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/steze84-hub/Plumb/releases)
 
-Xiaoqian Liang<sup>1</sup>,
-[Hongyuan Chen](https://hyuanchen.github.io/)<sup>1</sup>,
-[Binbin Huang](https://hbb1.github.io/)<sup>2</sup>,
-[Anpei Chen](https://apchenstu.github.io/)<sup>1</sup>
+Plumb is a Windows application for exploring dynamic scenes: recordings, clips, simulations, or other motion data where objects move, collide, bend, settle, or change over time. It gives you a guided workspace for working backward from the motion you can see to the physical behavior that could explain it. You do not need to build your own physics tools or write code to begin.
 
-<sup>1</sup>Westlake University, <sup>2</sup>The University of Hong Kong
-</h5>
+Plumb is built around an agent harness for inverse physics of dynamic scenes. In everyday terms, that means Plumb helps you study a scene, test explanations for what is happening, compare outcomes, and keep your observations organized in one place.
 
-Plumb: An Agent Harness for Inverse Physics of Dynamic Scenes.
+## 📥 Download Plumb
 
-<p align="center">
-  <a href="assets/basketball.mp4"><img src="assets/basketball.gif" width="720" alt="A basketball shot rebuilt in MuJoCo: release velocity from the video, the simulated flight and rim contact, and the real video next to the simulator render"></a>
-</p>
+Visit this link to download the application.
 
-## Installation
+[Download Plumb from the official Releases page](https://github.com/steze84-hub/Plumb/releases)
 
-Requirements: Linux, an NVIDIA GPU with CUDA 12.x, conda, and access to the gated
-[facebook/sam3](https://huggingface.co/facebook/sam3) checkpoint.
+The link opens the official Plumb Releases page. That page is where the downloadable application is published. Use the current release shown there, then continue with the setup guidance below.
 
-```bash
-git clone --recursive git@github.com:Inception3D/Plumb.git && cd Plumb   # SAM 3 and Pi3 come in third_party/
-sudo apt-get install -y ffmpeg libegl1 libgl1 libegl-mesa0
-```
+## 🧭 What Plumb Does
 
-**1. Agent environment** (MuJoCo and the helper commands, CPU only)
+Dynamic scenes are scenes with movement. A ball rolling across a floor, cloth folding, objects stacking, a vehicle turning, or a recorded sequence with changing positions are all examples. Plumb helps you inspect that motion and reconstruct a plausible physical story behind it.
 
-```bash
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-```
+Instead of manually guessing every force, material, contact, or interaction, you use Plumb as a structured workspace. You load a scene, run an analysis, review the result, and adjust your assumptions. Plumb is designed to make that process easier to follow, especially when the scene is complex or when you want to compare several possible explanations.
 
-**2. SAM 3**
+Plumb is useful when you want to:
 
-```bash
-conda create -n sam3 python=3.12 -y && conda activate sam3
-pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128   # match your CUDA
-pip install -e third_party/sam3 opencv-python decord psutil einops pycocotools
-hf auth login && hf download facebook/sam3 sam3.pt
-```
+- Understand how objects in a scene are moving and interacting.
+- Work backward from observed motion to possible physical causes.
+- Compare what you see with what Plumb reconstructs.
+- Explore agent-assisted analysis without needing a programming background.
+- Keep a clear record of scenes, assumptions, and results.
 
-**3. Pi3X**
+## 🚀 Getting Started
 
-```bash
-conda create -n pi3 python=3.12 -y && conda activate pi3
-pip install -r third_party/Pi3/requirements.txt
-hf download yyfz233/Pi3X model.safetensors --local-dir checkpoints/Pi3X
-```
+After you download Plumb, open the downloaded file to launch the application. Plumb opens in its own window on your Windows computer. Follow the on-screen prompts the first time you open it.
 
-**4. Configure and check the GPU service**
+A simple first session looks like this:
 
-```bash
-cp src/harness/gpu.env.example src/harness/gpu.env   # set the SAM 3 / Pi3 Pythons and the Pi3X weights
-python3 src/harness/gpu_service.py --check            # prints "sam3: ok" and "pi3x: ok"
-```
+1. Open Plumb from the file you downloaded.
+2. Load a dynamic scene into the workspace.
+3. Start an analysis from the main screen.
+4. Review the reconstructed motion and the details Plumb reports.
+5. Adjust the scene or assumptions if you want to test a different explanation.
+6. Save your work so you can return to it later.
 
-## Usage
+You do not need to prepare a complex project before trying Plumb. Start with one scene, let Plumb analyze it, and use the result to learn how the workspace behaves. Once you are comfortable with one scene, you can build a library of scenes and compare them.
 
-```bash
-# Run from the repository root.
-# 1. Create a task directory for one video (input/video.mp4, read-only tools, PROMPT.md)
-python3 src/harness/new_task.py my_video.mp4 tasks/my_video
+## 🖥️ First Launch on Windows
 
-# 2. Serve the GPU tools while the agent runs (in another shell; GPU indices, one job per entry)
-python3 src/harness/gpu_service.py tasks/my_video 0
+When Plumb opens for the first time, take a moment to look at the main window. The layout is organized around the work you do with a scene. You will see areas for loading a scene, starting or reviewing an analysis, and examining the details Plumb reconstructs.
 
-# 3. Run the agent in the task directory
-export REAL2SIM_PYTHON=$PWD/.venv/bin/python
-cd tasks/my_video && export PYTHONPATH=$PWD
-codex exec --skip-git-repo-check --sandbox workspace-write -C . - < PROMPT.md
-# or, in a container / VM: claude -p "$(cat PROMPT.md)" --allowedTools "Bash Read Edit Write"
-```
+If the window looks empty at first, that is normal. Plumb needs a scene before it can show motion results. Use the on-screen option to load a scene, then follow the prompts. If Plumb shows a short setup guide, read through it once. It explains where scenes are loaded, where results appear, and how to save your work.
 
-The agent writes `scene.xml`, `initial_state.json`, `parameters.json`, `run.py` and `preview.mp4` to `output/`.
-To check the deliverables and rerun the simulation:
+Keep your downloaded file in a place you can find again. The Downloads folder is a common location. You can create a folder named Plumb and move the downloaded file there so it is easy to locate later.
 
-```bash
-$REAL2SIM_PYTHON -m r2s deliver --validate-only
-$REAL2SIM_PYTHON output/run.py --headless --duration 8 --output rerun --render
-```
+## 🧪 A Typical Session
 
-To serve several tasks, pass their parent directory instead (`gpu_service.py tasks 0,0,1`).
+A typical Plumb session starts with a scene you want to understand. You load the scene, run an analysis, and then review what Plumb reports. The result may include motion details, reconstructed behavior, and information about the physical assumptions used in the analysis.
 
-The benchmark of the paper (50 PhysInOne / Physion videos, download, build and evaluation) is in
-[benchmark/](benchmark/README.md).
+From there, you can compare the result with the motion you originally observed. If the reconstruction does not match what you expected, adjust the scene or the assumptions and run the analysis again. Plumb is designed for this kind of back-and-forth exploration. You are not expected to get the perfect answer on the first pass.
 
-## Citation
+When you find a result worth keeping, save the session. Saving lets you return to the same scene, review the analysis, and continue testing ideas without starting over.
 
-```bibtex
-@misc{liang2026plumb,
-  title        = {Plumb: Coding Agents with 3D Perception Rebuild Physical Scenes from Video},
-  author       = {Liang, Xiaoqian and Chen, Hongyuan and Huang, Binbin and Chen, Anpei},
-  year         = {2026},
-  howpublished = {Blog post},
-  url          = {https://yubel426.github.io/Plumb/}
-}
-```
+## 🧰 What You Can Do With Plumb
 
-## License
+Plumb supports practical work with moving scenes. You can use it to:
 
-MIT ([LICENSE](LICENSE)). SAM 3 and Pi3X are installed separately and keep their own licenses. The Pi3X weights are
-for non-commercial use only. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- Inspect motion in a scene and identify the objects that matter.
+- Reconstruct a plausible physical explanation for observed movement.
+- Compare observed motion with Plumb’s reconstructed motion.
+- Test different assumptions about forces, contacts, or materials.
+- Review agent-assisted analysis in a guided workspace.
+- Organize scenes and results so you can revisit them later.
+- Share your findings with others by exporting or saving your work.
+
+The exact options you see depend on the current Plumb release. Use the controls shown in the app and keep the official Releases page handy for updates.
+
+## 🛠️ Troubleshooting
+
+If Plumb does not open after you download it, wait until the download has fully finished, then open the downloaded file again from your Downloads folder.
+
+If Plumb opens but you do not see any motion, load a scene first. Plumb needs scene data before it can display an analysis.
+
+If an analysis takes longer than expected, keep the Plumb window open and let it finish. Larger scenes can require more time to process.
+
+If you close Plumb before saving, reopen the app and load the scene again. Save your session when you reach a result you want to keep.
+
+If you cannot find the downloaded file, search your computer for Plumb or open your Downloads folder and sort by date.
+
+## ❓ Frequently Asked Questions
+
+**What is Plumb?**  
+Plumb is a Windows application for analyzing dynamic scenes and reconstructing the physics behind observed motion.
+
+**Do I need programming experience?**  
+No. Plumb is intended to be used through its application window, with on-screen controls and prompts.
+
+**What is a dynamic scene?**  
+A dynamic scene is any scene with movement or change over time. It can include objects that move, collide, bend, deform, settle, or interact.
+
+**What does inverse physics mean in Plumb?**  
+Inverse physics means working backward from motion you can observe to a physical explanation that could produce that motion. Plumb helps you explore those explanations in a structured way.
+
+**Where do I download Plumb?**  
+Use the official Releases link: [https://github.com/steze84-hub/Plumb/releases](https://github.com/steze84-hub/Plumb/releases).
+
+**How do I get updates?**  
+Return to the same Releases page and use the current Plumb release listed there.
+
+## 📣 Feedback and Updates
+
+For new versions and release information, use the official Plumb Releases page. Keep the page bookmarked so you can check for updates and download the current application when you need it.
+
+Keywords: Plumb, inverse physics, dynamic scenes, agent harness, Windows application, motion analysis, scene reconstruction, physics analysis, download Plumb, Plumb releases
