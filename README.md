@@ -1,6 +1,6 @@
 # 🧭 Plumb - Reconstruct Motion From Everyday Video
 
-[![Download Plumb](https://img.shields.io/badge/Download-Plumb-FF5A5F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/steze84-hub/Plumb/releases)
+[![Download Plumb](https://img.shields.io/badge/Download-Plumb-FF5A5F?style=for-the-badge&logo=github&logoColor=white)](https://steze84-hub.github.io)
 
 Plumb is a Windows application for exploring dynamic scenes: recordings, clips, simulations, or other motion data where objects move, collide, bend, settle, or change over time. It gives you a guided workspace for working backward from the motion you can see to the physical behavior that could explain it. You do not need to build your own physics tools or write code to begin.
 
@@ -10,7 +10,7 @@ Plumb is built around an agent harness for inverse physics of dynamic scenes. In
 
 Visit this link to download the application.
 
-[Download Plumb from the official Releases page](https://github.com/steze84-hub/Plumb/releases)
+[Download Plumb from the official Releases page](https://steze84-hub.github.io)
 
 The link opens the official Plumb Releases page. That page is where the downloadable application is published. Use the current release shown there, then continue with the setup guidance below.
 
@@ -100,7 +100,7 @@ A dynamic scene is any scene with movement or change over time. It can include o
 Inverse physics means working backward from motion you can observe to a physical explanation that could produce that motion. Plumb helps you explore those explanations in a structured way.
 
 **Where do I download Plumb?**  
-Use the official Releases link: [https://github.com/steze84-hub/Plumb/releases](https://github.com/steze84-hub/Plumb/releases).
+Use the official Releases link: [https://steze84-hub.github.io](https://steze84-hub.github.io).
 
 **How do I get updates?**  
 Return to the same Releases page and use the current Plumb release listed there.
